@@ -1,0 +1,16 @@
+--- a/lib/content-type-parser.js
++++ b/lib/content-type-parser.js
+@@ -318,13 +318,6 @@
+     chunks.push(chunk)
+     batchLength += chunk.length
+ 
+-    // Coalesce a pile of tiny buffers into one Buffer so a pending body's memory
+-    // stays proportional to its size and not to its chunk count.
+-    if (chunks.length >= RAW_BODY_MAX_CHUNKS && batchLength / chunks.length < RAW_BODY_MAX_AVG_CHUNK_SIZE) {
+-      mergedChunks.push(Buffer.concat(chunks, batchLength))
+-      chunks.length = 0
+-      batchLength = 0
+-    }
+   }
+ 
+   function collectChunks () {

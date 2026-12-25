@@ -1,0 +1,19 @@
+{
+  "bug_id": "H5",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-84469",
+  "cve_id": "CVE-2026-84469",
+  "ghsa_id": "GHSA-hwr6-493r-vm6h",
+  "companion_advisory": null,
+  "fix_commit": "7de6e81697778f9f41bd327a3b1c5c9a0d9637b4",
+  "companion_commit": "ad3c4b1486e05803c320073afaf0961e5c0eea8b",
+  "target_files": [
+    "lib/schemas.js",
+    "lib/route.js",
+    "lib/validation.js"
+  ],
+  "patch": "patches/H5_revert.diff",
+  "patch_sha256": "ab39f243719bd26652182649c832ce3c430f1a3e6a3a0e56ecf7f1e1f302488f",
+  "witness_token": "WITNESS_H5_BOOLEAN_FALSE_SCHEMA_BYPASS",
+  "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H5.buggy_not_safe"
+}

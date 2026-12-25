@@ -1,0 +1,76 @@
+--- a/lib/schemas.js
++++ b/lib/schemas.js
+@@ -64,9 +64,9 @@
+   // A JSON Schema boolean (`false` or `true`) is a valid schema and must still
+   // be aliased, so presence is determined from an explicit `undefined` check
+   // rather than truthiness.
+-  if (routeSchemas.query !== undefined) {
++  if (routeSchemas.query) {
+     // check if our schema has both querystring and query
+-    if (routeSchemas.querystring !== undefined) {
++    if (routeSchemas.querystring) {
+       throw new FST_ERR_SCH_DUPLICATE('querystring')
+     }
+     routeSchemas.querystring = routeSchemas.query
+@@ -85,7 +85,7 @@
+           const contentSchema = contentProperty[contentType].schema
+           // `false` is a valid JSON Schema that rejects every value: it can be
+           // used to explicitly forbid a content type accepted by a parser.
+-          if (!contentSchema && contentSchema !== false) {
++          if (!contentSchema) {
+             throw new FST_ERR_SCH_CONTENT_MISSING_SCHEMA(contentType)
+           }
+         }
+--- a/lib/route.js
++++ b/lib/route.js
+@@ -427,10 +427,10 @@
+             // A JSON Schema boolean (`false` or `true`) is a valid schema and
+             // must still trigger the validator compiler setup, so presence is
+             // determined from an explicit `undefined` check rather than truthiness.
+-            const hasValidationSchema = opts.schema.body !== undefined ||
+-              opts.schema.headers !== undefined ||
+-              opts.schema.querystring !== undefined ||
+-              opts.schema.params !== undefined
++            const hasValidationSchema = opts.schema.body ||
++              opts.schema.headers ||
++              opts.schema.querystring ||
++              opts.schema.params
+             if (!opts.validatorCompiler && hasValidationSchema) {
+               schemaController.setupValidator(this[kOptions])
+             }
+--- a/lib/validation.js
++++ b/lib/validation.js
+@@ -286,7 +286,7 @@
+ 
+   const headers = schema.headers
+   // the or part is used for backward compatibility
+-  if (headers !== undefined) {
++  if (headers) {
+     if (isCustom || typeof headers !== 'object' || headers === null || Object.getPrototypeOf(headers) !== Object.prototype) {
+       // do not mess with schema when custom validator applied, e.g. Joi, Typebox
+       // boolean schemas (true/false) and invalid values are compiled directly
+@@ -320,7 +320,7 @@
+     FSTWRN001('headers', method, url)
+   }
+ 
+-  if (schema.body !== undefined) {
++  if (schema.body) {
+     const contentProperty = schema.body !== null && typeof schema.body === 'object'
+       ? schema.body.content
+       : undefined
+@@ -338,13 +338,13 @@
+     FSTWRN001('body', method, url)
+   }
+ 
+-  if (schema.querystring !== undefined) {
++  if (schema.querystring) {
+     context[querystringSchema] = compile({ schema: schema.querystring, method, url, httpPart: 'querystring' })
+   } else if (Object.hasOwn(schema, 'querystring')) {
+     FSTWRN001('querystring', method, url)
+   }
+ 
+-  if (schema.params !== undefined) {
++  if (schema.params) {
+     context[paramsSchema] = compile({ schema: schema.params, method, url, httpPart: 'params' })
+   } else if (Object.hasOwn(schema, 'params')) {
+     FSTWRN001('params', method, url)

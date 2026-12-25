@@ -1,0 +1,17 @@
+{
+  "bug_id": "M1",
+  "category": "mutant",
+  "advisory_id": "MUTANT-M1-BODYLIMIT-STREAM-OVERFLOW",
+  "cve_id": null,
+  "ghsa_id": null,
+  "companion_advisory": null,
+  "fix_commit": "3f090ce5e9c0b7655b501b5969c40bd96c22a3c5",
+  "companion_commit": null,
+  "target_files": [
+    "lib/content-type-parser.js"
+  ],
+  "patch": "patches/M1_revert.diff",
+  "patch_sha256": "6275af61c2870b2101f788f8e95866c3cc3a413464c4d033d907348c8c9a7b54",
+  "witness_token": "WITNESS_M1_BODYLIMIT_STREAM_OVERFLOW_MUTANT",
+  "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Mutants.M1.buggy_not_safe"
+}

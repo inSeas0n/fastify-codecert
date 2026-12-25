@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use FastifyCodeCert or its BugInjection disproof and origin-locked Node.js parity suite, please cite it as below."
+type: software
+title: "FastifyCodeCert: Pure-Init Lean 4.37.0 & Native Node.js Real-Code Formal Verification Suite for fastify/fastify (v5.12.10)"
+version: "1.0.0"
+date-released: "2026-12-25"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/fastify-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    affiliation: "Independent Researcher"
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "fastify"
+  - "Node.js"
+  - "JavaScript"
+  - "HTTP/2"
+  - "JSON Schema"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting fastify/fastify tag v5.12.10 (commit
+  b6effe0d948fc048c6e24fb98e9c3be5655e73e8, MIT, 0 node_modules in third_party/) across eight
+  live-verified 2026 security advisories (H1-H8: CVE-2026-154395, CVE-2026-133326,
+  CVE-2026-135218, CVE-2026-84428, CVE-2026-84469, CVE-2026-147708, CVE-2026-147697/120216,
+  CVE-2026-92081/107832) plus two structural mutants (M1-M2). Consumes verbatim vendored
+  ConstellationCore v1.7.0 (DOI 10.5281/zenodo.25640207) across 7/13 pillars (BugCert, ByteSec,
+  CertComb, CryptoPrim, PairwiseWitness, Protocol, WireJson), proving 120 audited project-owned
+  public theorems (119 zero-axiom [], 1 [propext], 0 Classical.choice, 0 Quot.sound), 66
+  Challenge.lean #guard_msgs axiom pins replayed across 5/5 independent Lean 4 kernels, 10/10
+  lowercase failing negative controls, 160/160 live origin-locked Node.js parity vectors
+  (r = 1.0, max_abs_drift = 0.0), 10/10 isolated TempDir CVE-reintroduction kills
+  (live_repo_unchanged = true), and an Anti-Goodhart Dual-TCB Tier-1 specification boundary of
+  0.8219% (57 / 6,935 project-owned LOC; 1.1059% Lean+Python-only with 0-LOC delta vs. rc;
+  0.4855% across 11,741 full-repo LOC including 4,806 excluded vendored canon LOC). Independent
+  personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not
+  affiliated with, endorsed by, or sponsored by Fastify, OpenJS Foundation, Google LLC, Google
+  DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.

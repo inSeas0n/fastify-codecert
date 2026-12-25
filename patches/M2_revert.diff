@@ -1,0 +1,13 @@
+--- a/lib/validation.js
++++ b/lib/validation.js
+@@ -102,9 +102,7 @@
+         break
+       }
+       case 'required':
+-        result.required = Array.isArray(value)
+-          ? value.map(name => name.toLowerCase())
+-          : value
++        result.required = value
+         break
+       case 'dependencies': {
+         if (value === null || typeof value !== 'object') {

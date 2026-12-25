@@ -1,0 +1,168 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 10,
+  "passed_cases": 10,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H1_HTTP2_STREAM_RESET_PAYLOAD_LEAK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H1_HTTP2_STREAM_RESET_PAYLOAD_LEAK']",
+      "stdout_tail": "WITNESS_H1_HTTP2_STREAM_RESET_PAYLOAD_LEAK (2 clause(s) violated) src=third_party/fastify/lib/reply.js details=clause1_node_stream_leaked_after_h2_reset;clause2_web_stream_leaked_after_h2_reset",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H2",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H2_EARLY_DISCONNECT_AUTH_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H2_EARLY_DISCONNECT_AUTH_BYPASS']",
+      "stdout_tail": "WITNESS_H2_EARLY_DISCONNECT_AUTH_BYPASS (1 clause(s) violated) src=third_party/fastify/lib/reply.js details=clause1_protected_handler_executed_after_early_disconnect",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H3",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H3_TINY_CHUNK_MEMORY_AMPLIFICATION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H3_TINY_CHUNK_MEMORY_AMPLIFICATION']",
+      "stdout_tail": "WITNESS_H3_TINY_CHUNK_MEMORY_AMPLIFICATION (1 clause(s) violated) src=third_party/fastify/lib/content-type-parser.js details=clause2_tiny_chunks_not_coalesced_in_flight:coalesces=0",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H4",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H4_HEADER_SCHEMA_CASE_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H4_HEADER_SCHEMA_CASE_BYPASS']",
+      "stdout_tail": "WITNESS_H4_HEADER_SCHEMA_CASE_BYPASS (2 clause(s) violated) src=third_party/fastify/lib/validation.js details=clause1_dependencies_header_bypass:status=200;clause2_nested_allof_header_bypass:status=200",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H5",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H5_BOOLEAN_FALSE_SCHEMA_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H5_BOOLEAN_FALSE_SCHEMA_BYPASS']",
+      "stdout_tail": "WITNESS_H5_BOOLEAN_FALSE_SCHEMA_BYPASS (3 clause(s) violated) src=third_party/fastify/lib/validation.js details=clause1_headers_false_bypass:status=200;clause2_query_alias_false_bypass:status=200;clause3_body_content_false_rejected_at_register:FST_ERR_SCH_CONTENT_MISSING_SCHEMA",
+      "stderr_tail": "(node:60112) [FSTWRN001] FastifyWarning: The headers schema for GET: /h5-headers is missing. This may indicate the schema is not well specified.\n(Use `node.EXE --trace-warnings ...` to show where the warning was created)\n(node:60112) [FSTWRN001] FastifyWarning: The headers schema for HEAD: /h5-headers is missing. This may indicate the schema is not well specified."
+    },
+    {
+      "case_id": "H6",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H6_REGISTERED_ID_HEADER_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H6_REGISTERED_ID_HEADER_BYPASS']",
+      "stdout_tail": "WITNESS_H6_REGISTERED_ID_HEADER_BYPASS (2 clause(s) violated) src=third_party/fastify/lib/validation.js details=clause1_registered_id_header_dep_bypass:status=200;clause2_registered_id_header_prop_bypass:status=200",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H7",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H7_HANDLER_TIMEOUT_UNCAUGHT_DOS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H7_HANDLER_TIMEOUT_UNCAUGHT_DOS']",
+      "stdout_tail": "WITNESS_H7_HANDLER_TIMEOUT_UNCAUGHT_DOS (1 clause(s) violated) src=third_party/fastify/lib/route.js details=clause1_2_uncaught_timeout_exception:FST_ERR_SEND_INSIDE_ONERR:You cannot use `send` inside the `onError` hook|ERR_HTTP_HEADERS_SENT:Cannot write headers after they are sent to the client",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H8",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H8_HTTP2_TRAILER_AND_PROPNAMES_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H8_HTTP2_TRAILER_AND_PROPNAMES_BYPASS']",
+      "stdout_tail": "WITNESS_H8_HTTP2_TRAILER_AND_PROPNAMES_BYPASS (3 clause(s) violated) src=third_party/fastify/lib/reply.js details=clause1_h2_trailer_failed:status=0,te=undefined,err=timeout;clause1_h2_trailer_uncaught:ERR_HTTP2_INVALID_CONNECTION_HEADERS:HTTP/1 Connection specific headers are forbidden: \"transfer-encoding\";clause2_property_names_enum_bypass:status=200",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M1",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M1_BODYLIMIT_STREAM_OVERFLOW_MUTANT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M1_BODYLIMIT_STREAM_OVERFLOW_MUTANT']",
+      "stdout_tail": "WITNESS_M1_BODYLIMIT_STREAM_OVERFLOW_MUTANT (1 clause(s) violated) src=third_party/fastify/lib/content-type-parser.js details=clause1_oversized_chunked_body_bypassed_limit:code=ACCEPTED",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M2",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M2_REQUIRED_HEADER_LOWERCASE_MUTANT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M2_REQUIRED_HEADER_LOWERCASE_MUTANT']",
+      "stdout_tail": "WITNESS_M2_REQUIRED_HEADER_LOWERCASE_MUTANT (2 clause(s) violated) src=third_party/fastify/lib/validation.js details=clause1_negated_required_header_bypass:status=200;clause2_positive_required_header_rejected_valid:status=400",
+      "stderr_tail": ""
+    }
+  ],
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

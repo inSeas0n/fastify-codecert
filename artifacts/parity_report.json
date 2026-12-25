@@ -1,0 +1,49 @@
+{
+  "schema_version": "fastify-parity-report-v1",
+  "origin_locked": true,
+  "loaded_fastify_version": "5.12.10",
+  "loaded_fastify_file_count": 33,
+  "total_vectors": 160,
+  "checked_vectors": 160,
+  "matched_vectors": 160,
+  "mismatch_count": 0,
+  "agreement_rate": 1,
+  "pearson_r": 1,
+  "max_abs_drift": 0,
+  "zero_day_embargo_triggered": false,
+  "per_advisory": {
+    "H1": {
+      "total": 20,
+      "matched": 20
+    },
+    "H2": {
+      "total": 20,
+      "matched": 20
+    },
+    "H3": {
+      "total": 20,
+      "matched": 20
+    },
+    "H4": {
+      "total": 20,
+      "matched": 20
+    },
+    "H5": {
+      "total": 20,
+      "matched": 20
+    },
+    "H6": {
+      "total": 20,
+      "matched": 20
+    },
+    "H7": {
+      "total": 20,
+      "matched": 20
+    },
+    "H8": {
+      "total": 20,
+      "matched": 20
+    }
+  },
+  "mismatches": []
+}

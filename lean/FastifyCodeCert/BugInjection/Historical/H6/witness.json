@@ -1,0 +1,17 @@
+{
+  "bug_id": "H6",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-147708",
+  "cve_id": "CVE-2026-147708",
+  "ghsa_id": "GHSA-5qj4-j8jg-phhx",
+  "companion_advisory": null,
+  "fix_commit": "bfdf530c5bc3bf01e74dd86d6a9d216170daa07a",
+  "companion_commit": null,
+  "target_files": [
+    "lib/validation.js"
+  ],
+  "patch": "patches/H6_revert.diff",
+  "patch_sha256": "ae40044ed64680c418153dffa72a05fe4668623b4adb0b3513b0cb3628bcfa72",
+  "witness_token": "WITNESS_H6_REGISTERED_ID_HEADER_BYPASS",
+  "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H6.buggy_not_safe"
+}

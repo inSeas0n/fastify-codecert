@@ -1,0 +1,21 @@
+--- a/lib/validation.js
++++ b/lib/validation.js
+@@ -294,7 +294,17 @@
+     } else {
+       // The header keys are case insensitive
+       //  https://datatracker.ietf.org/doc/html/rfc2616#section-4.2
+-      const headersSchemaLowerCase = lowerCaseHeadersSchema(headers)
++      const headersSchemaLowerCase = Object.assign({}, headers)
++      if (headersSchemaLowerCase.properties) {
++        const props = {}
++        for (const p of Object.keys(headersSchemaLowerCase.properties)) {
++          props[p.toLowerCase()] = headersSchemaLowerCase.properties[p]
++        }
++        headersSchemaLowerCase.properties = props
++      }
++      if (Array.isArray(headersSchemaLowerCase.required)) {
++        headersSchemaLowerCase.required = headersSchemaLowerCase.required.map(r => r.toLowerCase())
++      }
+       const externalRef = findExternalHeaderRef(headers)
+       if (externalRef !== undefined) {
+         FSTSEC002(method, url, externalRef)

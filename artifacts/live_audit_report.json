@@ -1,0 +1,21 @@
+{
+  "schema_version": "fastify-live-audit-v1",
+  "ok": true,
+  "ghsa_patched_verified": true,
+  "checks_total": 160,
+  "checks_passed": 160,
+  "upstream_repo": "https://github.com/fastify/fastify",
+  "upstream_tag": "v5.12.10",
+  "upstream_commit": "b6effe0d948fc048c6e24fb98e9c3be5655e73e8",
+  "loaded_fastify_version": "5.12.10",
+  "origin_locked": true,
+  "total_vectors": 160,
+  "matched_vectors": 160,
+  "agreement_rate": 1,
+  "pearson_r": 1,
+  "max_abs_drift": 0,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "zero_day_embargo_triggered": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM"
+}

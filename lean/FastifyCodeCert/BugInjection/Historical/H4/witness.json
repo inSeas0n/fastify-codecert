@@ -1,0 +1,17 @@
+{
+  "bug_id": "H4",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-84428",
+  "cve_id": "CVE-2026-84428",
+  "ghsa_id": "GHSA-9q9j-q6p8-xq58",
+  "companion_advisory": null,
+  "fix_commit": "179619c8e99d54924309b9933402151ef9af37e0",
+  "companion_commit": null,
+  "target_files": [
+    "lib/validation.js"
+  ],
+  "patch": "patches/H4_revert.diff",
+  "patch_sha256": "aca65f50b60f5664f98cfd6ed4f66f9b11b66670c679d604198e7af32013e499",
+  "witness_token": "WITNESS_H4_HEADER_SCHEMA_CASE_BYPASS",
+  "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H4.buggy_not_safe"
+}

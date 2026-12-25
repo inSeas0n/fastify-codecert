@@ -1,0 +1,20 @@
+{
+  "bug_id": "H7",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-147697",
+  "cve_id": "CVE-2026-147697",
+  "ghsa_id": "GHSA-fqjj-x8w6-f5vq",
+  "companion_advisory": "GHSA-3qgw-9275-xf8w",
+  "fix_commit": "c2d5c8d30a896a3db6880af7d2cd95abd8185cf0",
+  "companion_commit": "15fbadfcd96bdceea9a99ef290e0e8e5c60cb051",
+  "target_files": [
+    "lib/route.js",
+    "lib/hooks.js",
+    "lib/reply.js",
+    "lib/error-handler.js"
+  ],
+  "patch": "patches/H7_revert.diff",
+  "patch_sha256": "1571b3294f180a48b5c0a778c379259e7650eb7ebebabebc6107acae625f6bda",
+  "witness_token": "WITNESS_H7_HANDLER_TIMEOUT_UNCAUGHT_DOS",
+  "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H7.buggy_not_safe"
+}

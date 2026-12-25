@@ -1,0 +1,87 @@
+{
+  "schema_version": "fastify-upstream-pin-v1",
+  "upstream_repo": "https://github.com/fastify/fastify",
+  "upstream_tag": "v5.12.10",
+  "upstream_commit": "b6effe0d948fc048c6e24fb98e9c3be5655e73e8",
+  "license": "MIT",
+  "zero_node_modules_in_third_party": true,
+  "pinned_file_count": 19,
+  "files": {
+    "package.json": {
+      "bytes_lf": 6975,
+      "sha256": "c24301ec55a1da058fe7de7412344f99d622f79d08db2791e3ddedcfc317f85b"
+    },
+    "fastify.js": {
+      "bytes_lf": 36119,
+      "sha256": "9f03abc01328cacc81b5c395a73533a1a4c358d0036e2dd50180f9edb6baf83a"
+    },
+    "lib/reply.js": {
+      "bytes_lf": 34434,
+      "sha256": "37a556f4d58e0c72cdb15fa2d60c64355718fc78da89722e528263fe64fbb21a"
+    },
+    "lib/discard-payload.js": {
+      "bytes_lf": 980,
+      "sha256": "ec7c9528f7e440d560afd6bf60cb278b9ff94c2ed14ad78dbaad17f4569a93a4"
+    },
+    "lib/content-type-parser.js": {
+      "bytes_lf": 15756,
+      "sha256": "a95af0cc5e924f6ef0dd6174f697256e3d173036af37e76011f5e13b837edf5c"
+    },
+    "lib/validation.js": {
+      "bytes_lf": 19835,
+      "sha256": "1c207663eb918d8143df874937ac76ff2c396b8e57fe6c17b9de34885a8347cf"
+    },
+    "lib/schemas.js": {
+      "bytes_lf": 6592,
+      "sha256": "7d943d4bf60f70d18470e4de80de49ccd3331c11decf42a6bd26170e2e3f8ae5"
+    },
+    "lib/route.js": {
+      "bytes_lf": 28106,
+      "sha256": "6a4a52280ab91023f100f4a54fce2b1865f6c1d6ecacdbfb0b57c9b1b5d74562"
+    },
+    "lib/hooks.js": {
+      "bytes_lf": 10369,
+      "sha256": "9da9afcd6b143a32d384a45dc94a77178c2f49dd3e37a84de897399b43140db7"
+    },
+    "lib/wrap-thenable.js": {
+      "bytes_lf": 3225,
+      "sha256": "d365b0410f71982bc31c1899d05fba023af9d16d30ad5ac8a8b978f5351ebaf3"
+    },
+    "lib/error-handler.js": {
+      "bytes_lf": 5527,
+      "sha256": "26e415b169e4c0ad1172b271c8925fd9910956f1d0ccec5c925a5401cc806a56"
+    },
+    "lib/symbols.js": {
+      "bytes_lf": 3545,
+      "sha256": "bddfadc6be13b7c28869ac052d499b0f400c6dacddc667500e3097cd7e6a4a6c"
+    },
+    "lib/warnings.js": {
+      "bytes_lf": 3902,
+      "sha256": "2131a029b43ce1cdbdeaefe6e370783ec76c0afb8cf89a472b11d9793dd0c00d"
+    },
+    "lib/errors.js": {
+      "bytes_lf": 16122,
+      "sha256": "ae1a4a4485bd9a588f048abd8c7ea24fab8d303cf7f0520e6a555533f975e456"
+    },
+    "lib/four-oh-four.js": {
+      "bytes_lf": 6147,
+      "sha256": "74e5b5b52d5fde2d152aef53a610587ae5119af00a52c8b427d3cd09786423f8"
+    },
+    "lib/request.js": {
+      "bytes_lf": 10922,
+      "sha256": "03ba3327dd1ec0cfef6c576c62297bdca96b3db38e243e464a999f56f02035d4"
+    },
+    "lib/content-type.js": {
+      "bytes_lf": 8563,
+      "sha256": "91349fcd6f0f134e6c41cc0c59fa3caa6c0ba77b426b2d40b8f5b323cf9b8581"
+    },
+    "lib/error-status.js": {
+      "bytes_lf": 440,
+      "sha256": "4e0ac99c6510ed858dd0c08114de273653dc3ad7d579ff087391f3987aaf28bf"
+    },
+    "lib/handle-request.js": {
+      "bytes_lf": 5929,
+      "sha256": "14f3c8b213ab287131f54b03710a5c4afaad59a267b1580f9f694667cfc952dc"
+    }
+  }
+}

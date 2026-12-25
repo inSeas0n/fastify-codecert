@@ -1,0 +1,11 @@
+--- a/lib/reply.js
++++ b/lib/reply.js
+@@ -543,7 +543,7 @@
+       } else {
+         this.log && this.server[kLogController].replyThenRejection(err, this.request, this)
+       }
+-    } else if (this.sent) {
++    } else {
+       fulfilled()
+     }
+   })

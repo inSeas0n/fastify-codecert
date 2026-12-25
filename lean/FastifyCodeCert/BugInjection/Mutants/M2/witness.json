@@ -1,0 +1,17 @@
+{
+  "bug_id": "M2",
+  "category": "mutant",
+  "advisory_id": "MUTANT-M2-REQUIRED-HEADER-LOWERCASE",
+  "cve_id": null,
+  "ghsa_id": null,
+  "companion_advisory": null,
+  "fix_commit": "179619c8e99d54924309b9933402151ef9af37e0",
+  "companion_commit": null,
+  "target_files": [
+    "lib/validation.js"
+  ],
+  "patch": "patches/M2_revert.diff",
+  "patch_sha256": "89a00bd96f6c4124d6235ccd62b81db99edd00232c0611d2aefef1f21b5bb839",
+  "witness_token": "WITNESS_M2_REQUIRED_HEADER_LOWERCASE_MUTANT",
+  "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Mutants.M2.buggy_not_safe"
+}

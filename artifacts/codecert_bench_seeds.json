@@ -1,0 +1,84 @@
+{
+  "schema_version": "codecert-bench-seeds-v1.3",
+  "harbor_schema_version": "1.3",
+  "repo": "fastify-codecert",
+  "upstream_repo": "https://github.com/fastify/fastify",
+  "upstream_tag": "v5.12.10",
+  "upstream_commit": "b6effe0d948fc048c6e24fb98e9c3be5655e73e8",
+  "holdout_only": true,
+  "core_overlap_count": 0,
+  "hf_export_overlap_count": 0,
+  "total_seeds": 4,
+  "seeds": [
+    {
+      "seed_id": "seed-js-r1-fourohfour-malformed-url-bypass",
+      "role": "R1",
+      "harbor_schema_version": "1.3",
+      "ghsa_id": "GHSA-p68q-wchp-6fh7",
+      "cve_id": "CVE-2026-76169",
+      "fix_commit": "93c239a380f3f2778bb7565fcdf777e91cfe1fbc",
+      "target_files": [
+        "lib/four-oh-four.js"
+      ],
+      "symbols": [
+        "fourOhFour",
+        "fourOhFourFallBack",
+        "setNotFoundHandler"
+      ],
+      "description": "R1 Routing/404 Guard: Verify fourOhFour() forwards options.routerOptions.onBadUrl and onMaxParamLength directly to FindMyWay so malformed URLs are rejected before reaching encapsulated not-found handlers (CVE-2026-76169 / GHSA-p68q-wchp-6fh7)."
+    },
+    {
+      "seed_id": "seed-js-r2-trustproxy-hop-count-spoofing",
+      "role": "R2",
+      "harbor_schema_version": "1.3",
+      "ghsa_id": "GHSA-3m5p-2c4r-xxw2",
+      "cve_id": "CVE-2026-16732",
+      "fix_commit": "8acfea7eada05383a7357e3eb21c2628416df280",
+      "target_files": [
+        "lib/request.js"
+      ],
+      "symbols": [
+        "getTrustProxyFn",
+        "buildRequestWithTrustProxy",
+        "getLastEntryInMultiHeaderValue"
+      ],
+      "description": "R2 Spec-Gaming / Proxy Trust Disproof: Prove getTrustProxyFn(tp) fails closed (returning false) for numeric hop-count trustProxy so direct clients cannot spoof X-Forwarded-Host or X-Forwarded-Proto headers (CVE-2026-16732 / GHSA-3m5p-2c4r-xxw2)."
+    },
+    {
+      "seed_id": "seed-js-r3-content-type-rfc9110-param-parser",
+      "role": "R3",
+      "harbor_schema_version": "1.3",
+      "ghsa_id": "GHSA-247c-9743-5963",
+      "cve_id": "CVE-2026-33806",
+      "fix_commit": "1fe88e3b54ae8d92302e4ad499341ee8f0450bb6",
+      "target_files": [
+        "lib/content-type.js"
+      ],
+      "symbols": [
+        "ContentType",
+        "keyValuePairsReg",
+        "typeNameReg",
+        "subtypeNameReg"
+      ],
+      "description": "R3 Wire Parser Guard: Verify ContentType trims leading OWS before typeNameReg matching and enforces sticky RFC 9110 s5.6.6 parameter parsing so malformed Content-Type headers fail closed (CVE-2026-33806 / commit 1fe88e3b54ae)."
+    },
+    {
+      "seed_id": "seed-js-r4-error-status-clamp-and-query-ct",
+      "role": "R4",
+      "harbor_schema_version": "1.3",
+      "ghsa_id": null,
+      "cve_id": null,
+      "fix_commit": "35c8494c097511ff45a5d241d0089ff9fae0fe6c",
+      "target_files": [
+        "lib/error-status.js",
+        "lib/handle-request.js"
+      ],
+      "symbols": [
+        "setErrorStatusCode",
+        "handleRequest",
+        "FST_ERR_ROUTE_MISSING_CONTENT_TYPE"
+      ],
+      "description": "R4 Status Clamp & Method Framing: Verify setErrorStatusCode clamps error status codes strictly into [400, 599] with 500 fallback and handleRequest enforces RFC 10008 Content-Type presence on HTTP QUERY requests (commit 35c8494c0975)."
+    }
+  ]
+}

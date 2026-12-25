@@ -1,0 +1,89 @@
+--- a/lib/route.js
++++ b/lib/route.js
+@@ -572,31 +572,6 @@
+           return
+         }
+ 
+-        if (reply.raw.headersSent === true) {
+-          // The response has already started transmitting, e.g. an active
+-          // stream that has written its headers/body before the timeout.
+-          // Sending an error response now would raise an uncaught
+-          // ERR_HTTP_HEADERS_SENT and terminate the process, so abort the
+-          // in-flight response instead.
+-          reply[kReplyIsError] = true
+-          reply.raw.destroy(err)
+-          return
+-        }
+-
+-        if (reply[kReplyIsRunningOnErrorHook] === true) {
+-          // An error is already being handled and its onError hooks are
+-          // still running. Sending from here would throw
+-          // FST_ERR_SEND_INSIDE_ONERR out of this timer and terminate the
+-          // process, so let that error produce the response.
+-          return
+-        }
+-
+-        // From now on the timeout owns the reply, and its cleared timer is
+-        // how the rest of the lifecycle can tell. The hooks and the promises
+-        // that started producing a response while the timer was armed are
+-        // stale: they are discarded when they complete, so that the timeout
+-        // response is the only one sent.
+-        request[kTimeoutTimer] = null
+         reply[kReplyIsError] = true
+         reply.send(err)
+       }, handlerTimeout)
+--- a/lib/hooks.js
++++ b/lib/hooks.js
+@@ -297,13 +297,6 @@
+     // The same goes for the hooks that started after the timeout took over
+     // the reply, once something else has answered or hijacked it: a second
+     // response would throw ERR_HTTP_HEADERS_SENT outside of any handler.
+-    if (
+-      request[kTimeoutTimer] !== timer ||
+-      (timer === null && (reply.sent === true || reply.raw.headersSent === true))
+-    ) {
+-      discardPayload(newPayload !== undefined ? newPayload : payload)
+-      return
+-    }
+ 
+     if (err) {
+       cb(err, request, reply, payload)
+--- a/lib/reply.js
++++ b/lib/reply.js
+@@ -157,19 +157,6 @@
+ 
+ Reply.prototype.send = function (payload) {
+   if (this[kReplyIsRunningOnErrorHook]) {
+-    if (this.request[kRequestSignal]?.signal.reason?.code === 'FST_ERR_HANDLER_TIMEOUT') {
+-      // The handler timeout has fired, aborting request.signal with its
+-      // error. Either it took over the reply and the hooks of its response
+-      // are running, or it left the reply to an error whose onError hooks
+-      // were already running. Whatever else is sent in the meantime (the
+-      // handler or the lifecycle completing late) lost the race, exactly as
+-      // if the response had already been sent.
+-      this[kReplyIsError] = false
+-      discardPayload(payload)
+-      const err = new FST_ERR_REP_ALREADY_SENT(this.request.url, this.request.method)
+-      this.server[kLogController].replyAlreadySent(err, this.request, this)
+-      return this
+-    }
+     throw new FST_ERR_SEND_INSIDE_ONERR()
+   }
+ 
+--- a/lib/error-handler.js
++++ b/lib/error-handler.js
+@@ -33,14 +33,6 @@
+   const context = reply[kRouteContext]
+   if (reply[kReplyNextErrorHandler] === false) {
+     fallbackErrorHandler(error, reply, function (reply, payload) {
+-      if (reply.raw.headersSent === true || reply.raw.destroyed === true) {
+-        // The response has already started transmitting (e.g. an active
+-        // stream that timed out after its headers were sent). We cannot
+-        // write a new error response, so abort the in-flight response
+-        // instead of raising an uncaught ERR_HTTP_HEADERS_SENT.
+-        reply.raw.destroy(error)
+-        return
+-      }
+       try {
+         reply.raw.writeHead(reply.raw.statusCode, reply[kReplyHeaders])
+       } catch (error) {

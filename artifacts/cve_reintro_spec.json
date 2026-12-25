@@ -1,0 +1,318 @@
+{
+  "schema_version": "rc-cve-reintro-spec-v1",
+  "repo": "fastify-codecert",
+  "upstream_repo": "https://github.com/fastify/fastify",
+  "upstream_tag": "v5.12.10",
+  "upstream_commit": "b6effe0d948fc048c6e24fb98e9c3be5655e73e8",
+  "copy_ignore": [
+    ".lake",
+    "node_modules",
+    ".git",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "test",
+    "docs",
+    "examples",
+    "types"
+  ],
+  "total_cases": 10,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "historical_cve",
+      "advisory_id": "CVE-2026-154395",
+      "cve_id": "CVE-2026-154395",
+      "ghsa_id": "GHSA-7qrp-hgc9-5878",
+      "companion_advisory": null,
+      "fix_commit": "dec78fcf7be6f360cee18fe982c7ac59bb12695b",
+      "companion_commit": null,
+      "target_files": [
+        "lib/reply.js"
+      ],
+      "patch": "patches/H1_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "f020a574b284664b8bf9e3c45eb8b974dc1afc3b7fb9e33c62481e112002d827",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "H1"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_H1_HTTP2_STREAM_RESET_PAYLOAD_LEAK"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H1.buggy_not_safe",
+      "summary": "HTTP/2 stream reset (RST_STREAM) before sendStream/sendWebStream leaks Node and Web stream payloads."
+    },
+    {
+      "case_id": "H2",
+      "category": "historical_cve",
+      "advisory_id": "CVE-2026-133326",
+      "cve_id": "CVE-2026-133326",
+      "ghsa_id": "GHSA-xf8g-mcp2-r5vm",
+      "companion_advisory": null,
+      "fix_commit": "e9852106aae3317133343c92b4120b811776934a",
+      "companion_commit": null,
+      "target_files": [
+        "lib/reply.js"
+      ],
+      "patch": "patches/H2_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "049b1cd3ebb9e524a3d37163029d584287dd750a4818fb556c284668bd69744c",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "H2"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_H2_EARLY_DISCONNECT_AUTH_BYPASS"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H2.buggy_not_safe",
+      "summary": "Authentication bypass via early client disconnect resolving Reply.prototype.then during an async hook."
+    },
+    {
+      "case_id": "H3",
+      "category": "historical_cve",
+      "advisory_id": "CVE-2026-135218",
+      "cve_id": "CVE-2026-135218",
+      "ghsa_id": "GHSA-5jx6-q7gq-p2vm",
+      "companion_advisory": null,
+      "fix_commit": "3f090ce5e9c0b7655b501b5969c40bd96c22a3c5",
+      "companion_commit": null,
+      "target_files": [
+        "lib/content-type-parser.js"
+      ],
+      "patch": "patches/H3_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "9b6d921c50ded72e3baa7c35c066f7ae4aabf28062ec89c9c4926c92e2f099af",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "H3"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_H3_TINY_CHUNK_MEMORY_AMPLIFICATION"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H3.buggy_not_safe",
+      "summary": "Memory amplification DoS from tiny request body chunks retained uncoalesced in rawBody()."
+    },
+    {
+      "case_id": "H4",
+      "category": "historical_cve",
+      "advisory_id": "CVE-2026-84428",
+      "cve_id": "CVE-2026-84428",
+      "ghsa_id": "GHSA-9q9j-q6p8-xq58",
+      "companion_advisory": null,
+      "fix_commit": "179619c8e99d54924309b9933402151ef9af37e0",
+      "companion_commit": null,
+      "target_files": [
+        "lib/validation.js"
+      ],
+      "patch": "patches/H4_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "aca65f50b60f5664f98cfd6ed4f66f9b11b66670c679d604198e7af32013e499",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "H4"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_H4_HEADER_SCHEMA_CASE_BYPASS"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H4.buggy_not_safe",
+      "summary": "Header validation bypass via incomplete schema case normalization missing dependencies and nested subschemas."
+    },
+    {
+      "case_id": "H5",
+      "category": "historical_cve",
+      "advisory_id": "CVE-2026-84469",
+      "cve_id": "CVE-2026-84469",
+      "ghsa_id": "GHSA-hwr6-493r-vm6h",
+      "companion_advisory": null,
+      "fix_commit": "7de6e81697778f9f41bd327a3b1c5c9a0d9637b4",
+      "companion_commit": "ad3c4b1486e05803c320073afaf0961e5c0eea8b",
+      "target_files": [
+        "lib/schemas.js",
+        "lib/route.js",
+        "lib/validation.js"
+      ],
+      "patch": "patches/H5_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "ab39f243719bd26652182649c832ce3c430f1a3e6a3a0e56ecf7f1e1f302488f",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "H5"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_H5_BOOLEAN_FALSE_SCHEMA_BYPASS"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H5.buggy_not_safe",
+      "summary": "Request validation bypass via skipped JSON Schema boolean false on headers, body, query/querystring, params, and body.content."
+    },
+    {
+      "case_id": "H6",
+      "category": "historical_cve",
+      "advisory_id": "CVE-2026-147708",
+      "cve_id": "CVE-2026-147708",
+      "ghsa_id": "GHSA-5qj4-j8jg-phhx",
+      "companion_advisory": null,
+      "fix_commit": "bfdf530c5bc3bf01e74dd86d6a9d216170daa07a",
+      "companion_commit": null,
+      "target_files": [
+        "lib/validation.js"
+      ],
+      "patch": "patches/H6_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "ae40044ed64680c418153dffa72a05fe4668623b4adb0b3513b0cb3628bcfa72",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "H6"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_H6_REGISTERED_ID_HEADER_BYPASS"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H6.buggy_not_safe",
+      "summary": "Header validation bypass when headers schema carries a registered root $id from addSchema()/getSchema()."
+    },
+    {
+      "case_id": "H7",
+      "category": "historical_cve",
+      "advisory_id": "CVE-2026-147697",
+      "cve_id": "CVE-2026-147697",
+      "ghsa_id": "GHSA-fqjj-x8w6-f5vq",
+      "companion_advisory": "GHSA-3qgw-9275-xf8w",
+      "fix_commit": "c2d5c8d30a896a3db6880af7d2cd95abd8185cf0",
+      "companion_commit": "15fbadfcd96bdceea9a99ef290e0e8e5c60cb051",
+      "target_files": [
+        "lib/route.js",
+        "lib/hooks.js",
+        "lib/reply.js",
+        "lib/error-handler.js"
+      ],
+      "patch": "patches/H7_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "1571b3294f180a48b5c0a778c379259e7650eb7ebebabebc6107acae625f6bda",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "H7"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_H7_HANDLER_TIMEOUT_UNCAUGHT_DOS"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H7.buggy_not_safe",
+      "summary": "Uncaught exception DoS (ERR_HTTP_HEADERS_SENT / FST_ERR_SEND_INSIDE_ONERR) on handlerTimeout with streaming responses and pending hooks."
+    },
+    {
+      "case_id": "H8",
+      "category": "historical_cve",
+      "advisory_id": "CVE-2026-92081",
+      "cve_id": "CVE-2026-92081",
+      "ghsa_id": "GHSA-4mh8-r7rc-xpvc",
+      "companion_advisory": "GHSA-389g-gv7q-r4x8",
+      "fix_commit": "ad06a4c3fe8a944a904f38068249b18b8f552e90",
+      "companion_commit": "3241fbd2f10a8ca1503533726836b53b6e8775a2",
+      "target_files": [
+        "lib/reply.js",
+        "lib/validation.js"
+      ],
+      "patch": "patches/H8_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "549117e8d9c1aac97623613cfcee92a1b8129fa398b8f59a946084c08cf68559",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "H8"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_H8_HTTP2_TRAILER_AND_PROPNAMES_BYPASS"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H8.buggy_not_safe",
+      "summary": "Unhandled ERR_HTTP2_INVALID_CONNECTION_HEADERS on HTTP/2 trailers and case-sensitive propertyNames header validation bypass."
+    },
+    {
+      "case_id": "M1",
+      "category": "mutant",
+      "advisory_id": "MUTANT-M1-BODYLIMIT-STREAM-OVERFLOW",
+      "cve_id": null,
+      "ghsa_id": null,
+      "companion_advisory": null,
+      "fix_commit": "3f090ce5e9c0b7655b501b5969c40bd96c22a3c5",
+      "companion_commit": null,
+      "target_files": [
+        "lib/content-type-parser.js"
+      ],
+      "patch": "patches/M1_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "6275af61c2870b2101f788f8e95866c3cc3a413464c4d033d907348c8c9a7b54",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "M1"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_M1_BODYLIMIT_STREAM_OVERFLOW_MUTANT"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Mutants.M1.buggy_not_safe",
+      "summary": "Structural mutant omitting receivedLength > limit guard on streaming chunked bodies without Content-Length."
+    },
+    {
+      "case_id": "M2",
+      "category": "mutant",
+      "advisory_id": "MUTANT-M2-REQUIRED-HEADER-LOWERCASE",
+      "cve_id": null,
+      "ghsa_id": null,
+      "companion_advisory": null,
+      "fix_commit": "179619c8e99d54924309b9933402151ef9af37e0",
+      "companion_commit": null,
+      "target_files": [
+        "lib/validation.js"
+      ],
+      "patch": "patches/M2_revert.diff",
+      "patch_cwd": "third_party/fastify",
+      "patch_sha256": "89a00bd96f6c4124d6235ccd62b81db99edd00232c0611d2aefef1f21b5bb839",
+      "verifier_cmd": [
+        "python",
+        "-B",
+        "scripts/run_ts_witness.py",
+        "--case",
+        "M2"
+      ],
+      "verifier_cwd": ".",
+      "expected_tokens": [
+        "WITNESS_M2_REQUIRED_HEADER_LOWERCASE_MUTANT"
+      ],
+      "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Mutants.M2.buggy_not_safe",
+      "summary": "Structural mutant removing lowercasing on required header keys inside lowerCaseHeadersSchema."
+    }
+  ]
+}

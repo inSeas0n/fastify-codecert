@@ -1,0 +1,45 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "FastifyCodeCert: Pure-Init Lean 4.37.0 & Native Node.js Real-Code Formal Verification Suite for fastify/fastify (v5.12.10)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-25",
+  "dateModified": "2026-12-25",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/fastify-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "TypeScript",
+    "JavaScript",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + Node.js v26.14.0 (origin-locked live CommonJS harness) + Python 3",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "fastify",
+    "Node.js",
+    "JavaScript",
+    "HTTP/2",
+    "JSON Schema",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and Native Node.js BugInjection suite for fastify/fastify tag v5.12.10 (commit b6effe0d948fc048c6e24fb98e9c3be5655e73e8, 0 node_modules in third_party/) consuming ConstellationCore v1.7.0 (DOI 10.5281/zenodo.25640207; 7/13 pillars: BugCert, ByteSec, CertComb, CryptoPrim, PairwiseWitness, Protocol, WireJson): 120 audited project-owned public theorems (119 zero-axiom, 1 [propext]), 66 Challenge.lean axiom pins (5/5 Palomar kernels), 160/160 live origin-locked Node.js parity vectors (r = 1.0, max_abs_drift = 0.0), 10/10 isolated TempDir CVE-reintro kills (8 historical H1-H8 + 2 mutants M1-M2), 10/10 lowercase neg/ rejections, and 0.8219% Tier-1 Dual-TCB (57 / 6,935 project LOC; 11,741 full-repo LOC, 0.4855%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by Fastify, OpenJS Foundation, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+}

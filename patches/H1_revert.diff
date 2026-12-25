@@ -1,0 +1,28 @@
+--- a/lib/reply.js
++++ b/lib/reply.js
+@@ -854,12 +854,6 @@
+     }
+   })
+ 
+-  // a http2 stream reset before send never reaches the eos(res) callback above
+-  if (isHttp2ResponseClosed(res)) {
+-    sourceOpen = false
+-    reader.cancel().catch(noop)
+-    return
+-  }
+ 
+   if (!res.headersSent) {
+     for (const key in reply[kReplyHeaders]) {
+@@ -948,12 +942,6 @@
+     }
+   })
+ 
+-  // a http2 stream reset before send never reaches the eos(res) callback above
+-  if (isHttp2ResponseClosed(res)) {
+-    sourceOpen = false
+-    releaseStreamPayload(payload, reply)
+-    return
+-  }
+ 
+   // streams will error asynchronously, and we want to handle that error
+   // appropriately, e.g. a 404 for a missing file. So we cannot use

@@ -1,0 +1,17 @@
+{
+  "bug_id": "H3",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-135218",
+  "cve_id": "CVE-2026-135218",
+  "ghsa_id": "GHSA-5jx6-q7gq-p2vm",
+  "companion_advisory": null,
+  "fix_commit": "3f090ce5e9c0b7655b501b5969c40bd96c22a3c5",
+  "companion_commit": null,
+  "target_files": [
+    "lib/content-type-parser.js"
+  ],
+  "patch": "patches/H3_revert.diff",
+  "patch_sha256": "9b6d921c50ded72e3baa7c35c066f7ae4aabf28062ec89c9c4926c92e2f099af",
+  "witness_token": "WITNESS_H3_TINY_CHUNK_MEMORY_AMPLIFICATION",
+  "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H3.buggy_not_safe"
+}

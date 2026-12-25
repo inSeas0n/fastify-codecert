@@ -1,0 +1,336 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "FastifyCodeCert: Pure-Init Lean 4.37.0 & Native Node.js Real-Code Formal Verification Suite for fastify/fastify (v5.12.10)"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal
+    verification and non-vacuity BugInjection disproof suite targeting `fastify/fastify` pinned
+    read-only at release tag `v5.12.10` (commit `b6effe0d948fc048c6e24fb98e9c3be5655e73e8`, `MIT`,
+    0 `node_modules` inside `third_party/`). Consumes verbatim vendored `ConstellationCore v1.7.0`
+    (DOI `10.5281/zenodo.25640207`) across 7/13 pillars (`BugCert`, `ByteSec`, `CertComb`,
+    `CryptoPrim`, `PairwiseWitness`, `Protocol`, `WireJson`) to formalize eight live-verified 2026
+    security advisories (`H1`-`H8`) plus two structural mutants (`M1`-`M2`) across five pillars
+    (`P1`-`P5`). Across 47 positive Pure-Init Lean modules under `lean/` (`lake_dir = "lean"`,
+    46 project-owned + 1 verbatim vendored `ConstellationCoreSingle.lean`, 104/104 Lake jobs), proves
+    120 audited project-owned public theorems (119 zero-axiom `[]`, 1 `[propext]`, 0 `Classical.choice`,
+    0 `Quot.sound`), pins 66 headline theorems in `lean/Challenge.lean`, refutes 10/10 lowercase
+    failing negative controls (`lean/neg/neg_*.lean`), verifies 160/160 Lean-emitted golden vectors
+    bit-for-bit against live `v5.12.10` via an origin-locked Native Node.js v26.14.0 harness
+    (`agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`, `33` live Fastify `.js` files),
+    catches 10/10 bug/mutant reversions in isolated `TemporaryDirectory()` runs
+    (`live_repo_unchanged = true`), and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of
+    0.8219% (57 / 6,935 project-owned LOC excluding 4,806 LOC vendored canon; 1.1059% Lean+Python-only
+    with 0-LOC delta vs. `rc`; 11,741 full-repo LOC, 0.4855%). Independently replayed across 5/5
+    Lean 4 kernels (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0 AND CC-BY-4.0"
+
+classification:
+  arxiv:
+    - "cs.CR"
+    - "cs.LO"
+    - "cs.PL"
+    - "cs.SE"
+  msc2020:
+    - "68V15"
+    - "68Q60"
+    - "68N15"
+    - "68M25"
+
+sources:
+  - title: "fastify/fastify: Fast and low overhead web framework, for Node.js (tag v5.12.10, commit b6effe0d948fc048c6e24fb98e9c3be5655e73e8)"
+    authors:
+      - "Matteo Collina"
+      - "Tomas Della Vedova"
+      - "The Fastify Contributors"
+    id: "https://github.com/fastify/fastify/tree/v5.12.10"
+    type: "software"
+    location: "fastify.js, lib/{reply,discard-payload,content-type-parser,validation,schemas,route,hooks,wrap-thenable,error-handler,four-oh-four,request,content-type,error-status,handle-request}.js"
+    relationship: "formalizes"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Read-only pinned upstream release tag v5.12.10 (19 LF-canonical SHA-256-locked files in artifacts/upstream_pin.json, 0 node_modules in third_party/). All 8 advisories H1-H8 achieve 160/160 live origin-locked Node.js parity with CLEAR_PUBLIC_PATCHED_UPSTREAM."
+  - title: "ConstellationCore v1.7.0: Shared Pure-Init Lean 4 Verification Canon (BugCert, ByteSec, CertComb, CryptoPrim, PairwiseWitness, Protocol, WireJson)"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25640207"
+    type: "software"
+    location: "dist/ConstellationCoreSingle.lean (vendored verbatim at lean/Vendor/ConstellationCoreSingle.lean)"
+    relationship: "builds-on"
+    license: "MIT"
+    author_endorsement: "none"
+    note: "Verbatim unmodified shared canon (265,672 B, 5,968 raw lines / 4,806 stripped code LOC, LF SHA-256 f1261bfb6b39d71161e673a1c447171d803416b15adb33073d1473a6ceac169b), excluded from the project-owned Tier-1 TCB denominator."
+
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25640207"
+    relationship: "builds-on"
+    note: >-
+      Consumes ConstellationCore v1.7.0 across 7/13 pillars (BugCert, ByteSec, CertComb,
+      CryptoPrim, PairwiseWitness, Protocol, WireJson) with 0 duplicate definitions.
+  - id: "https://doi.org/10.5281/zenodo.25631995"
+    relationship: "other"
+    note: >-
+      Companion Node.js HTTP/1.1 & HTTP/2 real-code formal verification campaign (UndiciCodeCert)
+      in the @inSeas0n Research Constellation.
+  - id: "https://doi.org/10.5281/zenodo.25482278"
+    relationship: "other"
+    note: >-
+      Companion Python HTTP transport real-code formal verification campaign (Urllib3CodeCert)
+      in the @inSeas0n Research Constellation.
+  - id: "https://github.com/google-deepmind/code-verification"
+    relationship: "other"
+    note: >-
+      Methodological reference for the BugInjection non-vacuity and comparator verification
+      pattern. Independent personal research; not affiliated with Google LLC or Google DeepMind.
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with the Palomar minimal-import Challenge.lean, formalization.yaml
+      (v0.4), and comparator.json convention.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon (XHigh)"
+      framework: "Antigravity"
+      tool_setup: >-
+        Z3 5.5.0 pre-lock (10/10 UNSAT + 8/8 SAT), Pure-Init Lean 4.37.0 Lake build (`lake_dir = "lean"`),
+        `#guard_msgs` exact axiom pinning, 10/10 lowercase failing negative controls (`lean/neg/neg_*.lean`),
+        executable Lean-to-Node.js golden-vector parity (160 vectors via origin-locked Node.js v26.14.0 harness),
+        10/10 `BugInjection/` machine-checked disproofs, isolated TempDir CVE-reintro runner
+        (`harness/`, `patches/`, `scripts/run_ts_witness.py`, `scripts/trust_audit.py`), and
+        `agy-verify` 5-kernel paranoid replay
+      cost:
+        hardware: "CPU-only Z3 5.5.0 + Lean 4.37.0 + Node.js v26.14.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, specification architecture, and verification gates were directed and
+    reviewed by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon
+    (XHigh); all Z3 pre-locks, Lean 4.37.0 proofs, BugInjection disproofs, negative controls, live
+    Node.js parity checks, isolated CVE-reintroduction runs, and 5-kernel replays (`con-leche`,
+    `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`) were independently
+    machine-checked. Independent personal research by Jordan D. Endres; not affiliated with,
+    endorsed by, or sponsored by Fastify, OpenJS Foundation, Google LLC, Google DeepMind,
+    Alphabet Inc., or Springer Nature / Nature Portfolio.
+
+status:
+  scope: >-
+    Covers 47 positive Pure-Init Lean 4.37.0 modules under `lean/` (`lake_dir = "lean"`: 46
+    project-owned modules + 1 verbatim vendored `ConstellationCoreSingle.lean`; 104/104 Lake jobs,
+    0 `sorry`, 0 Mathlib), 10 lowercase failing negative controls (`lean/neg/neg_*.lean`), 10
+    surgical CVE/mutant-reintroduction unified JavaScript diffs (`patches/{H1..H8,M1,M2}_revert.diff`),
+    and an origin-locked Native Node.js parity & witness harness (`harness/`).
+    `lean/VerifyAxioms.lean` audits all 120 project-owned public theorems (119 zero-axiom `[]`,
+    1 `[propext]`, 0 `Classical.choice`, 0 `Quot.sound`). `lean/Challenge.lean` axiom-pins 66
+    headline theorems (`65 []`, `1 [propext]`, 0 `Classical.choice`, 0 `Quot.sound`, 0 `sorryAx`,
+    0 `native_decide`).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "python scripts/verify_all.py --strict"
+  main_results:
+    - declaration: "FastifyCodeCert.BugInjection.all_ten_reversions_disproved"
+      file: "lean/FastifyCodeCert/BugInjection/All.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Historical.H1.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Historical/H1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Historical.H2.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Historical/H2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Historical.H3.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Historical/H3/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Historical.H4.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Historical/H4/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Historical.H5.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Historical/H5/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Historical.H6.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Historical/H6/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Historical.H7.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Historical/H7/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Historical.H7.buggy_exec_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Historical/H7/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Historical.H8.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Historical/H8/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Mutants.M1.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Mutants/M1/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.BugInjection.Mutants.M2.buggy_not_safe"
+      file: "lean/FastifyCodeCert/BugInjection/Mutants/M2/Disproof.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.fcRawBodyStepFnClean_preserves_inv"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.h3_exec_clean_satisfies_spec"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.h3_clean_received_epoch_mono"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.h3_clean_obs_safe"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.h3_clean_reachable_satisfies_spec"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.fcRunRawBodyCleanAux_repeat1_pre_coalesce"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.fcRunRawBodyBuggyH3Aux_repeat1"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.fcRunRawBodyCleanAux_append"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.fcRepeatChunk_add"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.h3_clean_256_one_byte_chunks_coalesced"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P2.m1_clean_rejects_oversized_chunked_body"
+      file: "lean/FastifyCodeCert/Proofs/BodyMemoryBounds.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.Compositional.fy09_fastify_four_pillar_crown"
+      file: "lean/FastifyCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.Compositional.fy10_dual_tcb_dominance"
+      file: "lean/FastifyCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.Compositional.fy10_anti_goodhart_gaming_refuted"
+      file: "lean/FastifyCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.Compositional.pairwise_witness_slots_disjoint"
+      file: "lean/FastifyCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.Compositional.batch_pillar_flags_all_ok"
+      file: "lean/FastifyCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.Compositional.body_chunk_window_safe"
+      file: "lean/FastifyCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.Compositional.parity_rows_exact_agreement"
+      file: "lean/FastifyCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.Compositional.all_bug_slots_verified"
+      file: "lean/FastifyCodeCert/Proofs/Compositional.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.fcToLowerByte_not_upper"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.fcToLowerBytes_no_upper"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.fcAllBytesLower_toLower"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.fcAllNamesLower_lowerList"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.fcAllPairsLower_lowerPairs"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.fcNormalizeHeaderTreeClean_all_lower"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.h4_clean_satisfies_spec"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.h4_clean_rejects_violated_dependency"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.h5_clean_satisfies_spec"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.h5_clean_compiles_and_rejects_bool_false"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.h6_clean_satisfies_spec"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.h6_clean_strips_root_id_without_external_ref"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P3.h6_clean_rejects_violated_registered_id_header"
+      file: "lean/FastifyCodeCert/Proofs/HeaderSchemaNormalization.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P1.h1_clean_satisfies_spec"
+      file: "lean/FastifyCodeCert/Proofs/Http2StreamLifecycle.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P1.h1_clean_releases_closed_h2_node_stream"
+      file: "lean/FastifyCodeCert/Proofs/Http2StreamLifecycle.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P1.h1_clean_releases_closed_h2_web_stream"
+      file: "lean/FastifyCodeCert/Proofs/Http2StreamLifecycle.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P1.h1_clean_pipes_open_h2_stream"
+      file: "lean/FastifyCodeCert/Proofs/Http2StreamLifecycle.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P1.h1_clean_obs_safe"
+      file: "lean/FastifyCodeCert/Proofs/Http2StreamLifecycle.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P1.h2_clean_satisfies_spec"
+      file: "lean/FastifyCodeCert/Proofs/Http2StreamLifecycle.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P1.h2_clean_blocks_early_disconnect_auth_bypass"
+      file: "lean/FastifyCodeCert/Proofs/Http2StreamLifecycle.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P1.h2_clean_allows_benign_request"
+      file: "lean/FastifyCodeCert/Proofs/Http2StreamLifecycle.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P1.h2_clean_obs_safe"
+      file: "lean/FastifyCodeCert/Proofs/Http2StreamLifecycle.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.h7_clean_satisfies_spec"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.h7_clean_aborts_streaming_timeout_without_crash"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.h7_clean_discards_stale_onsend_payload"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.h7_clean_obs_safe"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.fcNatListEq_refl"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.fcNameListEq_refl"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.fcOptNameLower_lowerOpt"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.h8_clean_satisfies_spec"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.h8_clean_http2_trailer_no_te_chunked"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.h8_clean_http1_trailer_sets_te_chunked"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Proofs.P4.fc_crypto_prim_nist_anchored"
+      file: "lean/FastifyCodeCert/Proofs/TimeoutTrailerGuard.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Spec.VectorSchema.vector_bool_encoding_canonical"
+      file: "lean/FastifyCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0
+    - declaration: "FastifyCodeCert.Spec.VectorSchema.schemaTagDigest_length"
+      file: "lean/FastifyCodeCert/Spec/VectorSchema.lean"
+      sorry_count: 0

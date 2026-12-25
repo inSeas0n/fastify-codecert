@@ -1,0 +1,18 @@
+{
+  "bug_id": "H8",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-92081",
+  "cve_id": "CVE-2026-92081",
+  "ghsa_id": "GHSA-4mh8-r7rc-xpvc",
+  "companion_advisory": "GHSA-389g-gv7q-r4x8",
+  "fix_commit": "ad06a4c3fe8a944a904f38068249b18b8f552e90",
+  "companion_commit": "3241fbd2f10a8ca1503533726836b53b6e8775a2",
+  "target_files": [
+    "lib/reply.js",
+    "lib/validation.js"
+  ],
+  "patch": "patches/H8_revert.diff",
+  "patch_sha256": "549117e8d9c1aac97623613cfcee92a1b8129fa398b8f59a946084c08cf68559",
+  "witness_token": "WITNESS_H8_HTTP2_TRAILER_AND_PROPNAMES_BYPASS",
+  "lean_disproof_theorem": "FastifyCodeCert.BugInjection.Historical.H8.buggy_not_safe"
+}

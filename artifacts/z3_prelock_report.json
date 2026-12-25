@@ -1,0 +1,177 @@
+{
+  "schema_version": "fastify-z3-prelock-v1",
+  "z3_version": "5.5.0",
+  "ok": true,
+  "passed": true,
+  "theorems_proved_unsat": 10,
+  "theorems_total": 10,
+  "witnesses_sat": 8,
+  "witnesses_total": 8,
+  "theorems": [
+    {
+      "id": "FY01",
+      "status": "PROVED_UNSAT"
+    },
+    {
+      "id": "FY02",
+      "status": "PROVED_UNSAT"
+    },
+    {
+      "id": "FY03",
+      "status": "PROVED_UNSAT"
+    },
+    {
+      "id": "FY04",
+      "status": "PROVED_UNSAT"
+    },
+    {
+      "id": "FY05",
+      "status": "PROVED_UNSAT"
+    },
+    {
+      "id": "FY06",
+      "status": "PROVED_UNSAT"
+    },
+    {
+      "id": "FY07",
+      "status": "PROVED_UNSAT"
+    },
+    {
+      "id": "FY08",
+      "status": "PROVED_UNSAT"
+    },
+    {
+      "id": "FY09",
+      "status": "PROVED_UNSAT"
+    },
+    {
+      "id": "FY10",
+      "status": "PROVED_UNSAT"
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "W1",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "stream_closed": "True",
+        "is_h2": "True",
+        "is_stream_payload": "True"
+      }
+    },
+    {
+      "id": "W2",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "auth_rejected": "True",
+        "client_disc": "True",
+        "reply_sent": "False"
+      }
+    },
+    {
+      "id": "W3",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "received_before": "0",
+        "batch_before": "0",
+        "body_limit": "1",
+        "merged_before": "0",
+        "pending_before": "255",
+        "chunk_len": "1"
+      }
+    },
+    {
+      "id": "W4",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "dep_violated": "False",
+        "has_upper_nested": "True",
+        "has_upper_dep": "False"
+      }
+    },
+    {
+      "id": "W5",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "schema_kind": "1"
+      }
+    },
+    {
+      "id": "W6",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "has_root_id": "True",
+        "has_ext_ref": "False"
+      }
+    },
+    {
+      "id": "W7",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "headers_sent": "False",
+        "stale_onsend_completes": "True",
+        "timeout_fired": "True",
+        "running_on_error": "True"
+      }
+    },
+    {
+      "id": "W8",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "h8_is_h2": "True",
+        "has_trailers": "True",
+        "has_upper_propname": "False"
+      }
+    }
+  ],
+  "mutant_witnesses": [
+    {
+      "id": "M1_bodylimit_bypass",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "batch_before": "0",
+        "merged_before": "0",
+        "pending_before": "0",
+        "chunk_len": "2",
+        "received_before": "0",
+        "body_limit": "1"
+      }
+    },
+    {
+      "id": "M2_required_case_bypass",
+      "status": "WITNESS_SAT",
+      "witness": {
+        "has_upper_req": "True"
+      }
+    }
+  ],
+  "benign_nonvacuous": {
+    "id": "benign_nonvacuous_accept",
+    "status": "WITNESS_SAT",
+    "witness": {
+      "batch_before": "0",
+      "pending_before": "0",
+      "merged_before": "0",
+      "chunk_len": "1",
+      "received_before": "0",
+      "body_limit": "1",
+      "timeout_fired": "False",
+      "input_valid_obj": "True",
+      "constraint_violated": "False",
+      "dep_violated": "False",
+      "auth_rejected": "False",
+      "schema_kind": "3",
+      "stream_closed": "False",
+      "forbidden_hdr_sent": "False"
+    }
+  },
+  "anti_goodhart_gaming_detected": {
+    "id": "anti_goodhart_gaming_detected",
+    "status": "WITNESS_SAT",
+    "witness": {
+      "tier1": "339",
+      "vendor": "5800",
+      "owned": "1000"
+    }
+  }
+}
