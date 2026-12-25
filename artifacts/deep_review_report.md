@@ -1,4 +1,4 @@
-# Independent Adversarial Deep Review Report — `fastify-codecert` (`#96 FastifyCodeCert`, `v1.0.0`)
+# Independent Adversarial Deep Review Report — `fastify-codecert` (`#99 FastifyCodeCert`, `v1.0.0`)
 
 **Target Repository:** `fastify-codecert` (`v1.0.0`) grounded in read-only `fastify/fastify@v5.12.10` (`commit b6effe0d948fc048c6e24fb98e9c3be5655e73e8`, `MIT`)
 **Review Protocol:** Independent two-pass adversarial blind Deep Review (Pass 1 initial audit → targeted remediation → Pass 2 independent re-read and live read-only re-verification)

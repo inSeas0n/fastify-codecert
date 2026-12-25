@@ -14,7 +14,7 @@
       "status": "PASS",
       "detail": "0 unresolved or fabricated references",
       "metrics": {
-        "path": "artifacts\\citation_audit_summary.json",
+        "path": "artifacts/citation_audit_summary.json",
         "unresolved_or_fabricated_refs": 0
       }
     },
@@ -25,9 +25,9 @@
       "status": "PASS",
       "detail": "non-empty review report present with no unresolved blockers",
       "metrics": {
-        "path": "artifacts\\deep_review_report.md",
+        "path": "artifacts/deep_review_report.md",
         "bytes": 15144,
-        "sha256": "768537d2766c49fa8793a451c5bde161bdb7328719d132bed7267fa73fb560f7"
+        "sha256": "91080ffa0d581a7cf10ba86b37620652b01645742bdbef2fd8ffab9a52bbc53b"
       }
     },
     {
@@ -37,7 +37,7 @@
       "status": "PASS",
       "detail": "trust-audit receipt passed",
       "metrics": {
-        "path": "artifacts\\rc_trust_boundary_receipt.json",
+        "path": "artifacts/rc_trust_boundary_receipt.json",
         "schema": "connectome.trust_audit.boundary.v1",
         "verdict": "PASS_BOUNDARY_WITHIN_BUDGET",
         "beta_audit": 0.0
