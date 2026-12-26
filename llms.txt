@@ -1,4 +1,5 @@
 # FastifyCodeCert — Pure-Init Lean 4.37.0 & Native Node.js Verification of fastify/fastify (v5.12.10)
+> DOI (`v1.0.0`): 10.5281/zenodo.25647627 (Concept 25647626)
 > Real-code formal verification and 10/10 BugInjection campaign targeting fastify/fastify v5.12.10 (commit b6effe0d948fc048c6e24fb98e9c3be5655e73e8, MIT, 0 node_modules in third_party/), consuming ConstellationCore v1.7.0 (10.5281/zenodo.25640207; 7/13 pillars: BugCert, ByteSec, CertComb, CryptoPrim, PairwiseWitness, Protocol, WireJson).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Not affiliated with Fastify/OpenJS Foundation, Google/DeepMind/Alphabet, or Springer Nature.
 
